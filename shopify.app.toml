@@ -21,6 +21,27 @@ redirect_urls = ["https://hibira.io/integrations/shopify/app"]
 #   on and off and give it the room's settings.
 scopes = "read_orders,read_products,read_themes,write_validations"
 
+[network_access]
+# What the theme extension's embeds and blocks reach on the storefront.
+# Their own JS and CSS come from the extension's assets (served by Shopify).
+# - chat.hibira.io: the Live Chat widget script (v1.js), its API, avatars and
+#   files, the co-browsing script and the sign-up check frame.
+# - *.hibira.io: the realtime connections. Live visitor counts and Live Chat
+#   connect to the app's endpoint, ws.hibira.io or a regional host such as
+#   ws-tyo.hibira.io (pusher-server billing.AppEndpoint). These are wss://,
+#   which allowed_sources can't hold yet; add wss://ws.hibira.io and
+#   wss://*.hibira.io once Shopify accepts them.
+allowed_sources = ["https://chat.hibira.io", "https://ws.hibira.io", "https://*.hibira.io"]
+# Where shoppers are sent: the waiting page (https://<endpoint>/wait/...,
+# waiting-room.js) and the chat widget's "powered by" badge.
+allowed_navigation_hosts = [
+  "chat.hibira.io",
+  "ws.hibira.io",
+  "ws-edge.hibira.io",
+  "ws-hkg.hibira.io",
+  "ws-tyo.hibira.io",
+]
+
 [webhooks]
 api_version = "2026-10"
 
