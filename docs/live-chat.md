@@ -1,7 +1,7 @@
 # Hibira Live Chat for Shopify
 
 Live chat for a Shopify store, answered from the
-[Hibira Live Chat](https://chat.hibira.io/?utm_source=github&utm_medium=readme&utm_campaign=plugins)
+[Hibira Live Chat](https://hibira.io/live-chat?utm_source=github&utm_medium=readme&utm_campaign=plugins)
 inbox. Shoppers get a chat button on every storefront page; the store's staff
 reply from the inbox, with AI replies, translation and saved answers on paid
 plans.
@@ -16,8 +16,8 @@ from the repo root.
 Shopify admin ── Live Chat page ────────► hibira.io/integrations/shopify/live-chat
                                            creates the store's workspace on chat.hibira.io
                                            writes app-data metafield hibira.live_chat
-                 "Open inbox" (new tab) ──► chat.hibira.io/sso/jwt → /inbox
-storefront page ── app embed ──► https://chat.hibira.io/w/v1.js data-workspace=ws_…
+                 "Open inbox" (new tab) ──► hibira.io/portal/live-chat/sso/jwt → inbox
+storefront page ── app embed ──► https://api.hibira.io/live-chat/w/v1.js data-workspace=ws_…
 ```
 
 - **The app embed** (`extensions/live-visitors/blocks/live-chat.liquid`) is Liquid only: it loads

@@ -17,7 +17,7 @@ const liquid = new Liquid();
 
 const config = {
   workspace: "ws_acme123",
-  src: "https://chat.hibira.io/w/v1.js",
+  src: "https://api.hibira.io/live-chat/w/v1.js",
 };
 
 function render({ lc = config, color = "#e5484d", lang = "ja" } = {}) {
@@ -57,13 +57,16 @@ describe("live chat embed", () => {
     ).toBeNull();
   });
 
-  it("only loads the widget from chat.hibira.io", async () => {
+  it("loads the widget from api.hibira.io/live-chat or chat.hibira.io only", async () => {
+    for (const src of ["https://api.hibira.io/live-chat/w/v1.js", "https://chat.hibira.io/w/v1.js"]) {
+      expect(scriptOf(await render({ lc: { workspace: "ws_acme123", src } })).src).toBe(src);
+    }
     const s = scriptOf(
       await render({
         lc: { workspace: "ws_acme123", src: "https://evil.example/x.js" },
       }),
     );
-    expect(s.src).toBe("https://chat.hibira.io/w/v1.js");
+    expect(s.src).toBe("https://api.hibira.io/live-chat/w/v1.js");
   });
 
   it("escapes what it puts in attributes", async () => {
